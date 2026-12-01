@@ -1,4 +1,4 @@
-import { createRule, isInternalModule } from '../../utils/utils.js';
+import { createRule, isInternalModule } from '../../../plugin/utils/utils.js';
 import {
   NETWORK_GLOBALS,
   MOCK_MUTATORS,

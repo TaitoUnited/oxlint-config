@@ -30,18 +30,24 @@ plugin/
   rules/<rule>/rule.js       Rule implementation
   rules/<rule>/rule.test.js  RuleTester unit tests
   utils/                 Shared AST and spacing helpers
+drafts/
+  README.md              How drafts work, and how to try and promote them
+  ideas.md               Rule ideas that are not implemented yet
+  index.js               The unpublished `taito-drafts` plugin
+  rules/<rule>/          Draft rules, with tests and a README
 test/
   presets.test.js        Runs the real Oxlint CLI against fixtures through the presets
   plugin.test.js         Rule registry, unit test and documentation drift checks
 docs/<preset>.md         Preset docs: built-in rule highlights and custom rules
                          with Bad/Good examples
-docs/ideas.md            Candidate rules that are not implemented yet
 docs/releasing.md        How to publish a new version
 ```
 
 The package ships plain ESM JavaScript without a build step. Oxlint loads `oxlint.config.ts` and JS plugins with Node.js, and Node.js does not strip types from files in `node_modules`, so published code must be JavaScript.
 
 ## Adding a rule
+
+Not sure a rule is general enough yet? Write it down in [`drafts/ideas.md`](drafts/ideas.md), or add it as a [draft rule](drafts/README.md) first.
 
 1. Create `plugin/rules/<rule-name>/rule.js`:
 

@@ -11,6 +11,7 @@ import panda from '../configs/panda.js';
 import playwright from '../configs/playwright.js';
 import react from '../configs/react.js';
 import vitest from '../configs/vitest.js';
+import drafts, { rules as draftRules } from '../drafts/index.js';
 import plugin, { rules } from '../plugin/index.js';
 
 const presets = {
@@ -26,6 +27,10 @@ const presets = {
 
 const ruleDirectories = readdirSync(
   fileURLToPath(new URL('../plugin/rules', import.meta.url))
+);
+
+const draftDirectories = readdirSync(
+  fileURLToPath(new URL('../drafts/rules', import.meta.url))
 );
 
 const docsDirectory = fileURLToPath(new URL('../docs/', import.meta.url));
@@ -65,6 +70,28 @@ describe('taito plugin', () => {
 
   it.each(Object.keys(rules))('%s is documented', name => {
     expect(ruleReference).toContain(`### \`taito/${name}\``);
+  });
+});
+
+describe('taito-drafts plugin', () => {
+  it('exports every draft rule directory', () => {
+    expect(Object.keys(draftRules).toSorted()).toEqual(
+      draftDirectories.toSorted()
+    );
+
+    expect(drafts.meta.name).toBe('taito-drafts');
+  });
+
+  it.each(Object.keys(draftRules))('%s is not also an official rule', name => {
+    expect(rules).not.toHaveProperty(name);
+  });
+
+  it.each(Object.keys(draftRules))('%s has tests and a README', name => {
+    for (const file of ['rule.test.js', 'README.md']) {
+      expect(
+        existsSync(new URL(`../drafts/rules/${name}/${file}`, import.meta.url))
+      ).toBe(true);
+    }
   });
 });
 

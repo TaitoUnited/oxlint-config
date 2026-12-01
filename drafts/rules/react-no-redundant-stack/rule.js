@@ -1,6 +1,6 @@
 import { dirname, resolve } from 'node:path';
 
-import { createRule } from '../../utils/utils.js';
+import { createRule } from '../../../plugin/utils/utils.js';
 
 const defaultStackModules = ['@/components/ui/stack'];
 const defaultStyledModulePattern = String.raw`(design|styled)-system/jsx$`;

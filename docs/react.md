@@ -119,7 +119,6 @@ These rules depend on a project's libraries or rendering setup. Enable them your
 rules: {
   'taito/no-ssr-guards': 'error',
   'taito/react-lazy-load-dialogs': ['error', { loader: 'lazy' }],
-  'taito/react-no-redundant-stack': ['error', { stackModules: ['~/components/stack'] }],
   'taito/tanstack-router-no-route-imports': 'error',
 }
 ```
@@ -166,40 +165,6 @@ const EditUserDialog = lazy(() =>
 | --------------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `ignorePattern` | `(^\|/)src/components/ui(/\|$)` | Resolved import paths that may be imported statically, such as the UI kit's dialog primitives. |
 | `loader`        | `'loadable'`                    | `'loadable'` or `'lazy'`: the lazy-loading API that the messages suggest.                      |
-
-### `taito/react-no-redundant-stack`
-
-Reports a `Stack` component that lays out at most one child when it sets only `gap`, `direction` or `wrap`, because there is nothing to stack. It also reports Panda `styled()` calls without a style config.
-
-**Bad**
-
-```tsx
-import { Stack } from '@/components/ui/stack';
-
-export const field = (
-  <Stack gap="2">
-    <input name="email" />
-  </Stack>
-);
-```
-
-**Good**
-
-```tsx
-import { Stack } from '@/components/ui/stack';
-
-export const field = (
-  <Stack gap="2">
-    <label htmlFor="email">Email</label>
-    <input id="email" name="email" />
-  </Stack>
-);
-```
-
-| Option                | Default                        | Description                                                                                                    |
-| --------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `stackModules`        | `['@/components/ui/stack']`    | Import specifiers of the project's Stack component. Relative imports that resolve to the same path also match. |
-| `styledModulePattern` | `(design\|styled)-system/jsx$` | Import sources that export Panda's `styled`.                                                                   |
 
 ### `taito/tanstack-router-no-route-imports`
 

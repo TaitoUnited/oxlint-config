@@ -1,4 +1,4 @@
-import { findVariable, isInternalModule } from '../../utils/utils.js';
+import { findVariable, isInternalModule } from '../../../plugin/utils/utils.js';
 
 export const NETWORK_GLOBALS = new Set([
   'fetch',

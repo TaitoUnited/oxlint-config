@@ -2,8 +2,8 @@ import {
   getPropertyKeyName,
   getStaticStringValue,
   isInsidePandaStyleCall,
-} from '../../utils/panda-styles.js';
-import { createRule } from '../../utils/utils.js';
+} from '../../../plugin/utils/panda-styles.js';
+import { createRule } from '../../../plugin/utils/utils.js';
 
 export const rule = createRule({
   meta: {

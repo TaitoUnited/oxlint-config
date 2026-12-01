@@ -12,7 +12,7 @@
 
 - 📐 **Strict, type-aware defaults.** More than 360 built-in Oxlint rules across the `eslint`, `typescript`, `unicorn`, `import`, `oxc` and `promise` plugins, with type-aware rules turned on.
 - 🧩 **Composable presets.** Combine a base preset with presets for Node.js, React, Vitest, Playwright, Lingui, Panda CSS and GraphQL.
-- 🛠 **Custom rules.** The `taito` plugin ships 29 rules for readable spacing, safer function signatures, React effects and common project conventions. See the [preset docs](#presets).
+- 🛠 **Custom rules.** The `taito` plugin ships 25 rules for readable spacing, safer function signatures, React effects and common project conventions. See the [preset docs](#presets).
 
 ## Installation
 
@@ -146,14 +146,6 @@ export default defineConfig({
       },
     ],
   },
-  overrides: [
-    {
-      files: ['src/**/*.test.ts'],
-      rules: {
-        'taito/no-internal-test-mocks': ['error', { boundary: 'server' }],
-      },
-    },
-  ],
 });
 ```
 
@@ -199,7 +191,7 @@ Install the [Oxc VS Code extension](https://marketplace.visualstudio.com/items?i
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to add or change rules and run the tests, and [docs/releasing.md](docs/releasing.md) to publish a new version.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add or change rules and run the tests, [drafts](drafts) for rule ideas and unofficial draft rules, and [docs/releasing.md](docs/releasing.md) to publish a new version.
 
 ## License
 

@@ -24,7 +24,7 @@ export default defineConfig({
     },
     {
       // Oxlint loads presets and plugins through their default export.
-      files: ['configs/*', 'plugin/index.*'],
+      files: ['configs/*', 'plugin/index.*', 'drafts/index.*'],
       rules: {
         'import/no-default-export': 'off',
       },

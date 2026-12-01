@@ -242,13 +242,6 @@ export default defineConfig({
           invalid: 'export const image = <img src="/logo.svg" />;',
         },
         {
-          code: 'taito(panda-no-pointer-cursor)',
-          valid:
-            "import { css } from '~/styled-system/css';\n\nexport const button = css({ cursor: 'default' });",
-          invalid:
-            "import { css } from '~/styled-system/css';\n\nexport const button = css({ cursor: 'pointer' });",
-        },
-        {
           code: 'taito(panda-no-token-css-variables)',
           valid:
             "import { css } from '~/styled-system/css';\n\nexport const title = css({ color: '{colors.text}' });",
@@ -336,15 +329,6 @@ export default defineConfig({
             'declare function graphql(document: string): unknown;\n\nexport const query = graphql(`query User { user { __typename id } }`);',
         },
         {
-          code: 'taito(graphql-mutation-returns-entity)',
-          name: 'user',
-          extension: 'resolver.ts',
-          valid:
-            "declare const builder: any;\ndeclare const User: unknown;\n\nbuilder.mutationField('renameUser', (t: any) => t.field({ type: User, resolve: () => null }));",
-          invalid:
-            "declare const builder: any;\n\nbuilder.mutationField('renameUser', (t: any) => t.field({ type: 'Boolean', resolve: () => true }));",
-        },
-        {
           code: 'taito(graphql-no-string-refetch-queries)',
           valid:
             'declare function mutate(options: unknown): void;\ndeclare const TasksQuery: unknown;\n\nmutate({ refetchQueries: [TasksQuery] });',
@@ -374,19 +358,19 @@ import base from '@taito/oxlint-config';
 export default defineConfig({
   extends: [base],
   rules: {
-    'taito/react-no-redundant-stack': ['error', { stackModules: ['~/ui/stack'] }],
+    'taito/react-lazy-load-dialogs': ['error', { loader: 'lazy' }],
     'taito/no-ssr-guards': 'error',
     'taito/tanstack-router-no-route-imports': 'error',
   },
 });`,
       cases: [
         {
-          code: 'taito(react-no-redundant-stack)',
+          code: 'taito(react-lazy-load-dialogs)',
           extension: 'tsx',
           valid:
-            'import { Stack } from \'~/ui/stack\';\n\nexport const view = (\n  <Stack gap="1">\n    <span />\n    <span />\n  </Stack>\n);',
+            "import { UserCard } from './user-card';\n\nexport const view = <UserCard />;",
           invalid:
-            'import { Stack } from \'~/ui/stack\';\n\nexport const view = (\n  <Stack gap="1">\n    <span />\n  </Stack>\n);',
+            "import { EditUserDialog } from './edit-user-dialog';\n\nexport const view = <EditUserDialog />;",
         },
         {
           code: 'taito(tanstack-router-no-route-imports)',

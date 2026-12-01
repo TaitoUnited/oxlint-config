@@ -1,6 +1,6 @@
 import { createRule } from '../../utils/utils.js';
 
-// Panda emits token variables as `--<category>-<name>`, e.g. `--colors-\$text`.
+// Panda emits token variables as `--<category>-<name>`, e.g. `--colors-primary`.
 const tokenVariablePattern =
   /var\(\s*--(colors|durations|easings|fonts|line-heights|radii|shadows|sizes|spacing)-/;
 
@@ -14,7 +14,7 @@ export const rule = createRule({
     schema: [],
     messages: {
       tokenVariable:
-        'Reference the token with Panda token syntax, e.g. `{colors.$text}`, or `token.var("colors.$text")` instead of its generated CSS variable.',
+        'Reference the token with Panda token syntax, e.g. `{colors.primary}`, or `token.var("colors.primary")` instead of its generated CSS variable.',
     },
   },
 

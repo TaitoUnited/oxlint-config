@@ -21,7 +21,6 @@ Some rules skip the files that define the design system itself (`src/design-syst
 | Rule                                                                         | Fix |
 | ---------------------------------------------------------------------------- | --- |
 | [`panda-no-border-box`](#taitopanda-no-border-box)                           |     |
-| [`panda-no-pointer-cursor`](#taitopanda-no-pointer-cursor)                   |     |
 | [`panda-no-token-css-variables`](#taitopanda-no-token-css-variables)         |     |
 | [`panda-prefer-combined-properties`](#taitopanda-prefer-combined-properties) | ✓   |
 | [`panda-prefer-text-style`](#taitopanda-prefer-text-style)                   |     |
@@ -54,31 +53,6 @@ export const card = css({
 | Option                | Default                    | Description                                                                        |
 | --------------------- | -------------------------- | ---------------------------------------------------------------------------------- |
 | `designSystemPattern` | `(^\|/)src/design-system/` | Files that define the design system itself, such as the global reset. Not checked. |
-
-### `taito/panda-no-pointer-cursor`
-
-Disallows `cursor: 'pointer'` in Panda styles. Only links show a pointer cursor. Buttons and other controls keep the default cursor.
-
-**Bad**
-
-```ts
-import { css } from 'styled-system/css';
-
-export const button = css({
-  cursor: 'pointer',
-  paddingInline: '4',
-});
-```
-
-**Good**
-
-```ts
-import { css } from 'styled-system/css';
-
-export const button = css({
-  paddingInline: '4',
-});
-```
 
 ### `taito/panda-no-token-css-variables`
 

@@ -1,6 +1,10 @@
 import { basename } from 'node:path';
 
-import { createRule, getMemberName, isFunction } from '../../utils/utils.js';
+import {
+  createRule,
+  getMemberName,
+  isFunction,
+} from '../../../plugin/utils/utils.js';
 
 const scalarTypeNames = new Set(['Boolean', 'Float', 'Int', 'String']);
 
