@@ -286,6 +286,8 @@ const config = {
     ],
     ...jsxA11yRules,
     ...reactRules,
+    'taito/no-ssr-guards': 'error',
+    'taito/react-lazy-load-dialogs': 'error',
     'taito/react-no-function-deps-in-effect': 'error',
     'taito/readability-padding-between-jsx-siblings': 'error',
   },

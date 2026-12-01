@@ -20,7 +20,7 @@ When a draft is general enough, [promote it](#promoting-a-draft) to `plugin/rule
 
 ## Adding a draft
 
-1. Create `drafts/rules/<rule-name>/rule.js`, `rule.test.js` and `README.md`. Write the rule and tests as in [Adding a rule](../CONTRIBUTING.md#adding-a-rule), but import the shared helpers from `../../../plugin/utils/`. The README describes the rule with **Bad**/**Good** examples and says why it is a draft.
+1. Create `drafts/rules/<rule-name>/rule.js`, `rule.test.js` and `README.md`. Write the rule and tests as in [Adding a rule](../docs/contributing.md#adding-a-rule), but import the shared helpers from `../../../plugin/utils/`. The README describes the rule with **Bad**/**Good** examples and says why it is a draft.
 2. Register the rule in [`index.js`](index.js) and add it to the table above.
 3. Run `npm run verify`. Draft tests run with the rest of the suite.
 
@@ -51,5 +51,5 @@ Use `warn` and keep this in a local branch: the path only exists on machines tha
 
 1. Move the folder to `plugin/rules/<rule-name>/`, and change the helper imports back to `../../utils/`.
 2. Move the rule from [`index.js`](index.js) to [`plugin/index.js`](../plugin/index.js), and remove it from the table above.
-3. Move the README content into the docs of the matching preset in [`docs/`](../docs), as a `### \`taito/<rule-name>\`` section.
+3. Move the README content into the docs of the matching preset in [`docs/`](../docs), as a ``### `taito/<rule-name>` `` section. Add it to the [rule index](../docs/README.md) too.
 4. Enable it in a preset or document it as opt-in, add a preset test if needed, and add a `CHANGELOG.md` entry. Enabling a rule in a preset is a breaking change.

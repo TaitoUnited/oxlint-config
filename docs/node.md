@@ -25,7 +25,7 @@ See [`configs/node.js`](../configs/node.js) for the full list.
 
 ## Opt-in rules
 
-These rules follow the server conventions of the [Taito full-stack template](https://github.com/TaitoUnited/full-stack-template). Enable them yourself:
+This rule follows the server conventions of the [Taito full-stack template](https://github.com/TaitoUnited/full-stack-template), so it is off by default. Enable it in your config:
 
 ```ts
 rules: {

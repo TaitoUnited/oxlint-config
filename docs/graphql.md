@@ -26,8 +26,8 @@ rules: {
 | Rule                                                                           | Side   | Fix |
 | ------------------------------------------------------------------------------ | ------ | --- |
 | [`graphql-no-typename-selection`](#taitographql-no-typename-selection)         | client |     |
-| [`graphql-no-description`](#taitographql-no-description)                       | server | ✓   |
 | [`graphql-no-string-refetch-queries`](#taitographql-no-string-refetch-queries) | client |     |
+| [`graphql-no-description`](#taitographql-no-description)                       | server | ✓   |
 
 ### `taito/graphql-no-typename-selection`
 

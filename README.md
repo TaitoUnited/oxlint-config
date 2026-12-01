@@ -12,33 +12,17 @@
 
 - 📐 **Strict, type-aware defaults.** More than 350 built-in Oxlint rules across the `eslint`, `typescript`, `unicorn`, `import`, `oxc` and `promise` plugins, with type-aware rules turned on.
 - 🧩 **Composable presets.** Combine a base preset with presets for Node.js, React, Vitest, Playwright, Lingui, Panda CSS and GraphQL.
-- 🛠 **Custom rules.** The `taito` plugin ships 25 rules for readable spacing, safer function signatures, React effects and common project conventions. See the [preset docs](#presets).
+- 🛠 **Custom rules.** The `taito` plugin ships 25 rules for readable spacing, safer function signatures, React effects and common project conventions. See the [rule index](docs/README.md).
 
-## Installation
+## Quick start
 
-Install the config, Oxlint and a type-aware backend:
+**1. Install** the config, Oxlint and a type-aware backend:
 
 ```sh
 npm install --save-dev @taito/oxlint-config oxlint tsrs
 ```
 
-The presets turn on [type-aware rules](https://oxc.rs/docs/guide/usage/linter/type-aware.html) which run in a separate backend. Pick one:
-
-| Backend                                                   | Package           | Based on       |
-| --------------------------------------------------------- | ----------------- | -------------- |
-| [tsrs](https://github.com/oxc-project/tsrs) (recommended) | `tsrs`            | TypeScript 7.1 |
-| [tsgolint](https://github.com/oxc-project/tsgolint)       | `oxlint-tsgolint` | TypeScript 7.0 |
-
-Install only one: Oxlint uses `tsrs` whenever it is installed. Neither backend needs `typescript`.
-
-**Requirements:** Node.js 22.18+ (the first 22.x release that loads `oxlint.config.ts`) and Oxlint 1.94+.
-
-> [!WARNING]
-> **React projects must stay on TypeScript 6.** The `react` preset's [ESLint React](https://eslint-react.xyz) plugins depend on `@typescript-eslint`, which supports TypeScript 6.0 at most, so Oxlint fails to load them when TypeScript 7 is installed. The other presets work with TypeScript 7.
-
-## Usage
-
-Create an `oxlint.config.ts` file in the package root:
+**2. Create** `oxlint.config.ts` in the package root:
 
 ```ts
 import base from '@taito/oxlint-config';
@@ -51,32 +35,49 @@ export default defineConfig({
 });
 ```
 
-`reportUnusedDisableDirectives` reports `oxlint-disable` comments that no longer suppress anything, so stale exceptions get cleaned up. Oxlint only reads it from the root config, so a preset cannot set it for you.
-
-Then lint:
+**3. Lint:**
 
 ```sh
-npx oxlint
-npx oxlint --fix
+npx oxlint        # report problems
+npx oxlint --fix  # also apply fixes
 ```
 
-> [!IMPORTANT]
-> Oxlint reads `env` (and `ignorePatterns`) only from the root config, not from configs in `extends`. Spread the `env` of every preset you extend into the root config, as the examples below do.
+Then add the [presets](#presets) for your stack. For the editor, install the [Oxc VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) (also on Open VSX). It finds `oxlint.config.ts` automatically.
 
-### Presets
+### Requirements
 
-| Import                            | Use it for                                                                                                   | Docs                             |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------- |
-| `@taito/oxlint-config`            | Every project. Core, TypeScript (type-aware), `import`, `unicorn`, `oxc`, `promise` and readability rules.   | [Base](docs/base.md)             |
-| `@taito/oxlint-config/node`       | Servers, workers and scripts that run on Node.js.                                                            | [Node.js](docs/node.md)          |
-| `@taito/oxlint-config/react`      | React apps that use React Compiler, including `jsx-a11y` and [ESLint React](https://eslint-react.xyz) rules. | [React](docs/react.md)           |
-| `@taito/oxlint-config/vitest`     | Projects tested with Vitest.                                                                                 | [Vitest](docs/vitest.md)         |
-| `@taito/oxlint-config/playwright` | Playwright end-to-end test packages.                                                                         | [Playwright](docs/playwright.md) |
-| `@taito/oxlint-config/lingui`     | React apps localized with Lingui. Extend it **after** `react`.                                               | [Lingui](docs/lingui.md)         |
-| `@taito/oxlint-config/panda`      | Projects styled with Panda CSS.                                                                              | [Panda CSS](docs/panda.md)       |
-| `@taito/oxlint-config/graphql`    | GraphQL clients that use Apollo Client and servers that use Pothos.                                          | [GraphQL](docs/graphql.md)       |
+- **Node.js 22.18+**, the first 22.x release that loads `oxlint.config.ts`.
+- **Oxlint 1.94+**.
+- **A type-aware backend.** The presets turn on [type-aware rules](https://oxc.rs/docs/guide/usage/linter/type-aware.html), which run in a separate backend. Install one of:
 
-Each preset's docs list the built-in rules it enables and explain its custom `taito/*` rules with **Bad** and **Good** examples. Opt-in rules, which depend on a project's architecture, are documented with the preset they relate to.
+  | Backend                                                   | Package           | Based on       |
+  | --------------------------------------------------------- | ----------------- | -------------- |
+  | [tsrs](https://github.com/oxc-project/tsrs) (recommended) | `tsrs`            | TypeScript 7.1 |
+  | [tsgolint](https://github.com/oxc-project/tsgolint)       | `oxlint-tsgolint` | TypeScript 7.0 |
+
+  Install only one: Oxlint uses `tsrs` whenever it is installed. Neither backend needs `typescript`.
+
+> [!WARNING]
+> **React projects must stay on TypeScript 6.** The `react` preset's [ESLint React](https://eslint-react.xyz) plugins depend on `@typescript-eslint`, which supports TypeScript 6.0 at most, so Oxlint fails to load them when TypeScript 7 is installed. The other presets work with TypeScript 7.
+
+## Presets
+
+Extend the base preset first, then the presets for your stack.
+
+| Import                            | Use it for                                                                                                                   | Docs                             |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `@taito/oxlint-config`            | Every project. Core, TypeScript (type-aware), `import`, `unicorn`, `oxc`, `promise` and readability rules.                   | [Base](docs/base.md)             |
+| `@taito/oxlint-config/node`       | Servers, workers and scripts that run on Node.js.                                                                            | [Node.js](docs/node.md)          |
+| `@taito/oxlint-config/react`      | Client-rendered React apps that use React Compiler, including `jsx-a11y` and [ESLint React](https://eslint-react.xyz) rules. | [React](docs/react.md)           |
+| `@taito/oxlint-config/vitest`     | Projects tested with Vitest.                                                                                                 | [Vitest](docs/vitest.md)         |
+| `@taito/oxlint-config/playwright` | Playwright end-to-end test packages.                                                                                         | [Playwright](docs/playwright.md) |
+| `@taito/oxlint-config/lingui`     | React apps localized with Lingui. Extend it **after** `react`.                                                               | [Lingui](docs/lingui.md)         |
+| `@taito/oxlint-config/panda`      | Projects styled with Panda CSS.                                                                                              | [Panda CSS](docs/panda.md)       |
+| `@taito/oxlint-config/graphql`    | GraphQL clients that use Apollo Client and servers that use Pothos.                                                          | [GraphQL](docs/graphql.md)       |
+
+Each preset's docs list the built-in rules it enables and explain its custom `taito/*` rules with **Bad** and **Good** examples. The [rule index](docs/README.md) lists every custom rule in one table.
+
+## Examples
 
 ### Server
 
@@ -107,9 +108,6 @@ export default defineConfig({
   extends: [base, react, lingui, panda, vitest],
   env: { ...base.env, ...react.env },
   ignorePatterns: ['build', 'src/locales', 'styled-system'],
-  rules: {
-    'taito/no-ssr-guards': 'error',
-  },
 });
 ```
 
@@ -126,7 +124,9 @@ export default defineConfig({
 });
 ```
 
-### Customizing
+## Customizing
+
+### Rules, overrides and opt-in rules
 
 Configs are merged from first to last, and your own config always wins. Add rules, overrides and opt-in rules next to `extends`:
 
@@ -149,7 +149,11 @@ export default defineConfig({
 });
 ```
 
-Opt-in rules take their defaults from the conventions of the [Taito full-stack template](https://github.com/TaitoUnited/full-stack-template). Regex options are JavaScript regular expression sources written as strings, so use `String.raw` to avoid double escaping. Every preset that uses `taito/*` rules registers the `taito` plugin. Without a preset, register it yourself:
+Opt-in rules are off by default because they depend on a project's architecture or libraries. Each preset's docs list the opt-in rules related to it, and their defaults follow the [Taito full-stack template](https://github.com/TaitoUnited/full-stack-template). Regex options are JavaScript regular expression sources written as strings, so use `String.raw` to avoid double escaping.
+
+### Using the plugin without a preset
+
+Every preset that uses `taito/*` rules registers the `taito` plugin. Without a preset, register it yourself:
 
 ```ts
 export default defineConfig({
@@ -162,6 +166,8 @@ export default defineConfig({
   rules: { 'taito/no-chained-type-assertions': 'error' },
 });
 ```
+
+### Extending a preset's rule options
 
 A rule's options are replaced, not merged. For example, if you configure `no-restricted-imports` yourself, include the restrictions from the presets that you want to keep. The React preset exports them as `reactRestrictedImports`:
 
@@ -185,13 +191,17 @@ export default defineConfig({
 });
 ```
 
-## Editor integration
+## Things to know
 
-Install the [Oxc VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) (also on Open VSX). It finds `oxlint.config.ts` automatically.
+- **Spread every preset's `env` into your config.** Oxlint reads `env` and `ignorePatterns` only from the root config, not from configs in `extends`.
+- **Set `reportUnusedDisableDirectives` yourself.** It reports `oxlint-disable` comments that no longer suppress anything, so stale exceptions get cleaned up. Oxlint only reads it from the root config, so a preset cannot set it for you.
+- **Options are replaced, not merged.** Configuring a rule that a preset also configures replaces the preset's options. See [Customizing](#customizing).
+- **Extend `lingui` after `react`.** Both configure `no-restricted-imports`, and `lingui` repeats and extends the React entries.
+- **Explain every disabled rule.** The base preset requires a reason after `--`: `// oxlint-disable-next-line no-console -- CLI output`.
 
-## Development
+## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to add or change rules and run the tests, [drafts](drafts) for rule ideas and unofficial draft rules, and [docs/releasing.md](docs/releasing.md) to publish a new version.
+Taito United developers are welcome to add and change rules. Start with the [contributing guide](docs/contributing.md). Rule ideas and unofficial draft rules live in [`drafts/`](drafts/README.md), and [docs/releasing.md](docs/releasing.md) explains how to publish a new version.
 
 ## License
 

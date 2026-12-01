@@ -1,6 +1,6 @@
 # Rule ideas
 
-Candidate rules that are not implemented yet. They came from reviewing how a Taito project uses Panda CSS. Each idea notes what it would check, why, and what makes it tricky. Anyone can add an idea here. To pick one up, implement it as a [draft](README.md) or follow [Adding a rule](../CONTRIBUTING.md#adding-a-rule), and remove it from this list in the same change.
+Candidate rules that are not implemented yet. They came from reviewing how a Taito project uses Panda CSS. Each idea notes what it would check, why, and what makes it tricky. Anyone can add an idea here. To pick one up, implement it as a [draft](README.md) or follow [Adding a rule](../docs/contributing.md#adding-a-rule), and remove it from this list in the same change.
 
 ## Panda CSS
 

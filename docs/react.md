@@ -1,6 +1,6 @@
 # React preset
 
-`@taito/oxlint-config/react` is for React apps that use [React Compiler](https://react.dev/learn/react-compiler). It sets the `browser` environment and enables Oxlint's `react` and `jsx-a11y` plugins together with [ESLint React](https://eslint-react.xyz) (`react-x`, `react-jsx`, `react-dom`, `react-web-api` and `react-naming-convention`).
+`@taito/oxlint-config/react` is for client-rendered React apps that use [React Compiler](https://react.dev/learn/react-compiler). It sets the `browser` environment and enables Oxlint's `react` and `jsx-a11y` plugins together with [ESLint React](https://eslint-react.xyz) (`react-x`, `react-jsx`, `react-dom`, `react-web-api` and `react-naming-convention`).
 
 ```ts
 import base from '@taito/oxlint-config';
@@ -31,8 +31,87 @@ See [`configs/react.js`](../configs/react.js) for the full list. To add your own
 
 | Rule                                                                                         | Fix |
 | -------------------------------------------------------------------------------------------- | --- |
+| [`no-ssr-guards`](#taitono-ssr-guards)                                                       |     |
+| [`react-lazy-load-dialogs`](#taitoreact-lazy-load-dialogs)                                   |     |
 | [`react-no-function-deps-in-effect`](#taitoreact-no-function-deps-in-effect)                 |     |
 | [`readability-padding-between-jsx-siblings`](#taitoreadability-padding-between-jsx-siblings) | ✓   |
+
+### `taito/no-ssr-guards`
+
+Disallows `typeof window === 'undefined'` and `'document' in globalThis` guards for browser globals. Taito React apps render only in the browser, so such guards are dead code. For a server-rendered app, or code shared with a server, turn the rule off:
+
+```ts
+rules: {
+  'taito/no-ssr-guards': 'off',
+}
+```
+
+**Bad**
+
+```ts
+export function getViewportWidth() {
+  return typeof window === 'undefined' ? 0 : window.innerWidth;
+}
+```
+
+**Good**
+
+```ts
+export function getViewportWidth() {
+  return window.innerWidth;
+}
+```
+
+### `taito/react-lazy-load-dialogs`
+
+Requires components whose name ends in `Dialog` to be lazy-loaded with [`loadable`](https://loadable-components.com) or React [`lazy`](https://react.dev/reference/react/lazy) when they are imported from application modules (`./`, `../`, `@/`, `~/`). Dialogs are not visible at first, so they should stay out of the importing bundle. Preload a dialog on user interaction, for example on hover. Tests and stories are ignored.
+
+<!-- filename: src/features/user/user-page.tsx -->
+
+**Bad**
+
+```tsx
+import { EditUserDialog } from './edit-user-dialog';
+
+export function UserPage() {
+  return <EditUserDialog />;
+}
+```
+
+**Good**
+
+```tsx
+import loadable from '@loadable/component';
+
+const EditUserDialog = loadable(() =>
+  import('./edit-user-dialog').then(mod => mod.EditUserDialog)
+);
+
+export function UserPage() {
+  return <EditUserDialog />;
+}
+```
+
+For projects without `loadable`, set `loader: 'lazy'` and the rule suggests React `lazy` instead:
+
+```ts
+rules: {
+  'taito/react-lazy-load-dialogs': ['error', { loader: 'lazy' }],
+}
+```
+
+Render the dialog inside `<Suspense>`, and preload it by calling the same `import()` early:
+
+```tsx
+const EditUserDialog = lazy(() =>
+  import('./edit-user-dialog').then(mod => ({ default: mod.EditUserDialog }))
+);
+```
+
+| Option          | Default                         | Description                                                                                    |
+| --------------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ignorePattern` | `(^\|/)src/components/ui(/\|$)` | Resolved import paths that may be imported statically, such as the UI kit's dialog primitives. |
+| `loader`        | `'loadable'`                    | `'loadable'` or `'lazy'`: the lazy-loading API that the messages suggest.                      |
 
 ### `taito/react-no-function-deps-in-effect`
 
@@ -113,58 +192,19 @@ export const profile = (
 
 ## Opt-in rules
 
-These rules depend on a project's libraries or rendering setup. Enable them yourself:
+This rule depends on a project's libraries, so it is off by default.
+
+| Rule                                                                         | Use it when                                          |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| [`tanstack-router-no-route-imports`](#taitotanstack-router-no-route-imports) | The app uses TanStack Router with code-split routes. |
+
+Enable it in your config:
 
 ```ts
 rules: {
-  'taito/no-ssr-guards': 'error',
-  'taito/react-lazy-load-dialogs': ['error', { loader: 'lazy' }],
   'taito/tanstack-router-no-route-imports': 'error',
 }
 ```
-
-### `taito/react-lazy-load-dialogs`
-
-Requires components whose name ends in `Dialog` to be lazy-loaded with [`loadable`](https://loadable-components.com) or React [`lazy`](https://react.dev/reference/react/lazy) when they are imported from application modules (`./`, `../`, `@/`, `~/`). Dialogs are not visible at first, so they should stay out of the importing bundle. Preload a dialog on user interaction, for example on hover. Tests and stories are ignored.
-
-<!-- filename: src/features/user/user-page.tsx -->
-
-**Bad**
-
-```tsx
-import { EditUserDialog } from './edit-user-dialog';
-
-export function UserPage() {
-  return <EditUserDialog />;
-}
-```
-
-**Good**
-
-```tsx
-import loadable from '@loadable/component';
-
-const EditUserDialog = loadable(() =>
-  import('./edit-user-dialog').then(mod => mod.EditUserDialog)
-);
-
-export function UserPage() {
-  return <EditUserDialog />;
-}
-```
-
-With `loader: 'lazy'`, the rule suggests React `lazy` instead. Render the dialog inside `<Suspense>`, and preload it by calling the same `import()` early:
-
-```tsx
-const EditUserDialog = lazy(() =>
-  import('./edit-user-dialog').then(mod => ({ default: mod.EditUserDialog }))
-);
-```
-
-| Option          | Default                         | Description                                                                                    |
-| --------------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ignorePattern` | `(^\|/)src/components/ui(/\|$)` | Resolved import paths that may be imported statically, such as the UI kit's dialog primitives. |
-| `loader`        | `'loadable'`                    | `'loadable'` or `'lazy'`: the lazy-loading API that the messages suggest.                      |
 
 ### `taito/tanstack-router-no-route-imports`
 
@@ -202,23 +242,3 @@ export function UserToolbar() {
 | -------------------- | --------------------------- | -------------------------------------------------------------- |
 | `routeModulePattern` | `\.route(\.[cm]?[jt]sx?)?$` | Import sources that are route modules.                         |
 | `ignorePattern`      | `\.gen\.[cm]?[jt]sx?$`      | File paths that may import route modules, such as route trees. |
-
-### `taito/no-ssr-guards`
-
-Disallows `typeof window === 'undefined'` and `'document' in globalThis` guards for browser globals. Enable it only in client-only (SPA) code that never runs on a server, where such guards are dead code.
-
-**Bad**
-
-```ts
-export function getViewportWidth() {
-  return typeof window === 'undefined' ? 0 : window.innerWidth;
-}
-```
-
-**Good**
-
-```ts
-export function getViewportWidth() {
-  return window.innerWidth;
-}
-```

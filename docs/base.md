@@ -12,11 +12,11 @@ export default defineConfig({
 });
 ```
 
-The preset turns on type-aware linting, so install a type-aware backend next to `oxlint`: `tsrs` or `oxlint-tsgolint`. See [Installation](../README.md#installation).
+The preset turns on type-aware linting, so install a type-aware backend next to `oxlint`: `tsrs` or `oxlint-tsgolint`. See [Installation](../README.md#requirements).
 
 ## Built-in rules
 
-The preset enables every Oxlint `correctness` rule and about 360 more from the `eslint`, `typescript`, `unicorn`, `import`, `oxc` and `promise` plugins. Highlights:
+The preset enables about 360 rules from the `eslint`, `typescript`, `unicorn`, `import`, `oxc` and `promise` plugins: every `correctness` rule and about 250 more. Highlights:
 
 - **Type-aware TypeScript rules:** no floating or misused promises, no unsafe `any` flow, `switch` exhaustiveness, `strict-void-return`, `prefer-nullish-coalescing` and `no-unnecessary-condition`.
 - **Consistency:** `type` instead of `interface`, inline `type` imports, function declarations instead of function expressions (`func-style`), and no barrel files.

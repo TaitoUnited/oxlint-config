@@ -242,6 +242,20 @@ export default defineConfig({
           invalid: 'export const image = <img src="/logo.svg" />;',
         },
         {
+          code: 'taito(no-ssr-guards)',
+          valid: 'export const width = window.innerWidth;',
+          invalid:
+            "export const width = typeof window === 'undefined' ? 0 : window.innerWidth;",
+        },
+        {
+          code: 'taito(react-lazy-load-dialogs)',
+          extension: 'tsx',
+          valid:
+            "import { UserCard } from './user-card';\n\nexport const view = <UserCard />;",
+          invalid:
+            "import { EditUserDialog } from './edit-user-dialog';\n\nexport const view = <EditUserDialog />;",
+        },
+        {
           code: 'taito(panda-no-token-css-variables)',
           valid:
             "import { css } from '~/styled-system/css';\n\nexport const title = css({ color: '{colors.text}' });",
@@ -358,32 +372,16 @@ import base from '@taito/oxlint-config';
 export default defineConfig({
   extends: [base],
   rules: {
-    'taito/react-lazy-load-dialogs': ['error', { loader: 'lazy' }],
-    'taito/no-ssr-guards': 'error',
     'taito/tanstack-router-no-route-imports': 'error',
   },
 });`,
       cases: [
-        {
-          code: 'taito(react-lazy-load-dialogs)',
-          extension: 'tsx',
-          valid:
-            "import { UserCard } from './user-card';\n\nexport const view = <UserCard />;",
-          invalid:
-            "import { EditUserDialog } from './edit-user-dialog';\n\nexport const view = <EditUserDialog />;",
-        },
         {
           code: 'taito(tanstack-router-no-route-imports)',
           valid:
             "import type { UserData } from './user.route';\n\nexport type Data = UserData;",
           invalid:
             "import { Route } from './user.route';\n\nexport const route = Route;",
-        },
-        {
-          code: 'taito(no-ssr-guards)',
-          valid: 'export const width = window.innerWidth;',
-          invalid:
-            "export const width = typeof window === 'undefined' ? 0 : window.innerWidth;",
         },
       ],
     });
