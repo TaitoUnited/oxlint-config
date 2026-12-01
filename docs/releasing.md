@@ -29,7 +29,7 @@ The package follows [Semantic Versioning](https://semver.org/). For a lint confi
 
 ## Steps
 
-1. **Update the changelog.** In [`CHANGELOG.md`](../CHANGELOG.md), move the `Unreleased` entries under a new version heading with today's date. Update the link references at the bottom: point `[Unreleased]` to `compare/v<version>...HEAD` and add `[<version>]: https://github.com/TaitoUnited/oxlint-config/compare/v<previous>...v<version>`. Commit the change to `main`, because np requires a clean working tree.
+1. **Update the changelog.** In [`CHANGELOG.md`](../CHANGELOG.md), move the `Unreleased` entries under a new version heading with today's date. Update the link references at the bottom: point `[Unreleased]` to `compare/v<version>...HEAD` and add `[<version>]: https://github.com/TaitoUnited/oxlint-config/compare/v<previous>...v<version>`. For the first release, there is no previous version: use `[<version>]: https://github.com/TaitoUnited/oxlint-config/releases/tag/v<version>`, and pick **minor** in np to release `0.1.0`. Commit the change to `main`, because np requires a clean working tree.
 
 2. **Check the package contents:**
 

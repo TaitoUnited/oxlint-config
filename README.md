@@ -1,6 +1,6 @@
 <p align='center'>
   <img src="assets/taito-oxlint-config.png" alt="Taito oxlint config hero image"/>
-<p/>
+</p>
 
 <div align="center" >
   &middot;
@@ -10,7 +10,7 @@
   <br/>
 </div>
 
-- 📐 **Strict, type-aware defaults.** More than 360 built-in Oxlint rules across the `eslint`, `typescript`, `unicorn`, `import`, `oxc` and `promise` plugins, with type-aware rules turned on.
+- 📐 **Strict, type-aware defaults.** More than 350 built-in Oxlint rules across the `eslint`, `typescript`, `unicorn`, `import`, `oxc` and `promise` plugins, with type-aware rules turned on.
 - 🧩 **Composable presets.** Combine a base preset with presets for Node.js, React, Vitest, Playwright, Lingui, Panda CSS and GraphQL.
 - 🛠 **Custom rules.** The `taito` plugin ships 25 rules for readable spacing, safer function signatures, React effects and common project conventions. See the [preset docs](#presets).
 

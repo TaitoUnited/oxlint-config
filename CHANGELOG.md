@@ -4,12 +4,9 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-## [0.1.0] - Unreleased
-
 ### Added
 
 - Presets: base, `node`, `react`, `vitest`, `playwright`, `lingui`, `panda` and `graphql`.
 - The `taito` JS plugin with 25 custom rules. See the [docs](docs).
 
-[Unreleased]: https://github.com/TaitoUnited/oxlint-config/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/TaitoUnited/oxlint-config/releases/tag/v0.1.0
+[Unreleased]: https://github.com/TaitoUnited/oxlint-config/commits/main

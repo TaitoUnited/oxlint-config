@@ -1,6 +1,6 @@
 {
   "name": "@taito/oxlint-config",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "description": "Shared Oxlint configuration and custom lint rules for Taito United's JavaScript and TypeScript projects.",
   "keywords": [
     "oxlint",
