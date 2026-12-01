@@ -117,7 +117,7 @@ ruleTester.run('react-lazy-load-dialogs with React lazy', rule, {
       errors: [
         {
           message:
-            'Lazy-load "MeetingEditDialog" with `loadable(() => import("./meeting-dialog-edit").then(mod => mod.MeetingEditDialog))` and preload it on user interaction. Dialogs are not initially visible and should stay out of the importing bundle.',
+            'Lazy-load "MeetingEditDialog" with `loadable`, which supports preloading: `loadable(() => import("./meeting-dialog-edit").then(mod => mod.MeetingEditDialog))`. Call `MeetingEditDialog.preload()` on user interaction, for example on hover. To use React `lazy` instead, set the rule\'s `loader` option to `\'lazy\'`. Dialogs are not initially visible and should stay out of the importing bundle.',
         },
       ],
     },

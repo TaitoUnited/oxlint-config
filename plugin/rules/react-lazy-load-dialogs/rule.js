@@ -26,9 +26,9 @@ export const rule = createRule({
     ],
     messages: {
       staticDialogImport:
-        'Lazy-load "{{name}}" with `{{example}}` and preload it on user interaction. Dialogs are not initially visible and should stay out of the importing bundle.',
+        'Lazy-load "{{name}}" {{suggestion}} Dialogs are not initially visible and should stay out of the importing bundle.',
       staticDefaultDialogImport:
-        'Lazy-load "{{name}}" with `{{example}}` and preload it on user interaction. Dialogs are not initially visible and should stay out of the importing bundle.',
+        'Lazy-load "{{name}}" {{suggestion}} Dialogs are not initially visible and should stay out of the importing bundle.',
     },
   },
 
@@ -77,7 +77,7 @@ export const rule = createRule({
               : 'staticDialogImport',
             data: {
               name,
-              example: getLazyLoadExample({ loader, name, source, isDefault }),
+              suggestion: getSuggestion({ loader, name, source, isDefault }),
             },
           });
         }
@@ -85,6 +85,14 @@ export const rule = createRule({
     };
   },
 });
+
+function getSuggestion({ loader, name, source, isDefault }) {
+  const example = getLazyLoadExample({ loader, name, source, isDefault });
+
+  return loader === 'lazy'
+    ? `with \`${example}\` and preload it on user interaction.`
+    : `with \`loadable\`, which supports preloading: \`${example}\`. Call \`${name}.preload()\` on user interaction, for example on hover. To use React \`lazy\` instead, set the rule's \`loader\` option to \`'lazy'\`.`;
+}
 
 function getLazyLoadExample({ loader, name, source, isDefault }) {
   const load = `import("${source}")`;

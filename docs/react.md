@@ -92,7 +92,7 @@ export function UserPage() {
 }
 ```
 
-For projects without `loadable`, set `loader: 'lazy'` and the rule suggests React `lazy` instead:
+The rule suggests `loadable` by default, because its components have a `preload()` method for loading the dialog before it opens. For projects without `loadable`, set `loader: 'lazy'` and the rule suggests React `lazy` instead:
 
 ```ts
 rules: {
