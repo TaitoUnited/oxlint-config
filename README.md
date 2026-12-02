@@ -58,7 +58,7 @@ Then add the [presets](#presets) for your stack. For the editor, install the [Ox
   Install only one: Oxlint uses `tsrs` whenever it is installed. Neither backend needs `typescript`.
 
 > [!WARNING]
-> **React projects must stay on TypeScript 6.** The `react` preset's [ESLint React](https://eslint-react.xyz) plugins depend on `@typescript-eslint`, which supports TypeScript 6.0 at most, so Oxlint fails to load them when TypeScript 7 is installed. The other presets work with TypeScript 7.
+> **React projects with TypeScript 7 need TypeScript 6 installed next to it.** The `react` preset's [ESLint React](https://eslint-react.xyz) plugins load the TypeScript 6 API through `@typescript-eslint`, and TypeScript 7.0 has no such API, so Oxlint fails to load them when `typescript` is 7.0. [Run the two side by side](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0): `typescript` points to the 6.0 API package, and `npx tsc` still runs TypeScript 7. See the [React preset docs](docs/react.md#typescript-7). The other presets work with TypeScript 7 as is.
 
 ## Presets
 

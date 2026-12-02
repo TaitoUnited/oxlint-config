@@ -13,8 +13,22 @@ export default defineConfig({
 });
 ```
 
-> [!WARNING]
-> The preset does not work with TypeScript 7 yet, because ESLint React depends on `@typescript-eslint`, which supports TypeScript 6.0 at most. Keep React projects on TypeScript 6 for now.
+## TypeScript 7
+
+ESLint React loads the TypeScript compiler API through `@typescript-eslint`. TypeScript 7.0 does not ship that API, so with plain `typescript@7` Oxlint fails to load the preset with an error such as `Failed to load JS plugin ... eslint-plugin-react-x`. `tsrs` does not help, because it only runs Oxlint's own type-aware rules.
+
+Install TypeScript 6 [side by side](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0) with TypeScript 7 instead. The `typescript` name points to the 6.0 API package for the plugins, and `npx tsc` runs TypeScript 7:
+
+```json
+{
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+```
+
+Projects that only use TypeScript 6 need no changes.
 
 ## Built-in rules
 
