@@ -47,6 +47,13 @@ const baseCases = [
     invalid: 'export const value = 1 as unknown as string;',
   },
   {
+    code: 'taito(no-infinite-for-loop)',
+    valid:
+      'export function drain(queue: number[]) {\n  while (queue.length > 0) {\n    queue.pop();\n  }\n}',
+    invalid:
+      'export function drain(queue: number[]) {\n  for (;;) {\n    if (queue.pop() === undefined) {\n      return;\n    }\n  }\n}',
+  },
+  {
     code: 'taito(no-object-parameters)',
     valid: 'export function save(value: { id: string }) { return value; }',
     invalid: 'export function save(value: object) { return value; }',

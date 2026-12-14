@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `taito/no-infinite-for-loop`, enabled in the base preset. It reports `for` loops without a condition, such as `for (;;)`.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

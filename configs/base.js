@@ -439,6 +439,7 @@ const config = {
     'unicorn/throw-new-error': 'error',
     'taito/no-chained-type-assertions': 'error',
     'taito/readability-padding-no-extra-empty-lines': 'error',
+    'taito/no-infinite-for-loop': 'error',
     'taito/no-object-parameters': 'error',
     'taito/no-positional-func-args': 'error',
     'taito/no-redundant-calc': 'error',

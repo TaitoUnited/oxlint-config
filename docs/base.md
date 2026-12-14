@@ -30,6 +30,7 @@ See [`configs/base.js`](../configs/base.js) for the full list.
 | Rule                                                                                                             | Fix |
 | ---------------------------------------------------------------------------------------------------------------- | --- |
 | [`no-chained-type-assertions`](#taitono-chained-type-assertions)                                                 |     |
+| [`no-infinite-for-loop`](#taitono-infinite-for-loop)                                                             |     |
 | [`no-object-parameters`](#taitono-object-parameters)                                                             |     |
 | [`no-positional-func-args`](#taitono-positional-func-args)                                                       |     |
 | [`no-redundant-calc`](#taitono-redundant-calc)                                                                   |     |
@@ -55,6 +56,32 @@ const user = response as unknown as User;
 
 ```ts
 const user = parseUser(response);
+```
+
+### `taito/no-infinite-for-loop`
+
+Disallows `for` loops without a condition, such as `for (;;)`. A loop like that ends only through `break`, `return` or `throw`, which the header does not show. Write the exit condition in the header, or use `while (true)` when the loop really is endless.
+
+**Bad**
+
+```ts
+for (;;) {
+  const job = queue.shift();
+
+  if (!job) {
+    break;
+  }
+
+  await run(job);
+}
+```
+
+**Good**
+
+```ts
+while (queue.length > 0) {
+  await run(queue.shift());
+}
 ```
 
 ### `taito/no-object-parameters`

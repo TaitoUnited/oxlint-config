@@ -25,6 +25,7 @@ Every rule in the `taito` plugin. **Enabled in** names the preset that turns the
 | [`helpers-after-main`](node.md#taitohelpers-after-main)                                                                 | opt-in     |     | Helper functions after the tests or the main export.               |
 | [`lingui-no-module-scope-trans`](lingui.md#taitolingui-no-module-scope-trans)                                           | lingui     |     | No `<Trans>` outside a function.                                   |
 | [`no-chained-type-assertions`](base.md#taitono-chained-type-assertions)                                                 | base       |     | No `as unknown as T`.                                              |
+| [`no-infinite-for-loop`](base.md#taitono-infinite-for-loop)                                                             | base       |     | No `for (;;)` loops without a condition.                           |
 | [`no-object-parameters`](base.md#taitono-object-parameters)                                                             | base       |     | No broad `object` parameter types.                                 |
 | [`no-positional-func-args`](base.md#taitono-positional-func-args)                                                       | base       |     | An object parameter instead of many or same-typed positional ones. |
 | [`no-redundant-calc`](base.md#taitono-redundant-calc)                                                                   | base       |     | No `calc()` around a single value.                                 |
