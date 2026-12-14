@@ -21,11 +21,11 @@ np is a dev dependency of this repository, configured in the `np` field of [`pac
 
 The package follows [Semantic Versioning](https://semver.org/). For a lint config, that means:
 
-| Change                                                                                                                     | Version                       |
-| -------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| A rule enabled in a preset, a rule made stricter, a preset or export removed, the minimum Oxlint or Node.js version raised | **major** (before 1.0: minor) |
-| A new preset, a new opt-in rule, a new rule option, a rule relaxed or disabled                                             | **minor** (before 1.0: patch) |
-| Bug fixes (false positives or negatives), documentation                                                                    | **patch**                     |
+| Change                                                                                                               | Version                       |
+| -------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| A preset or export removed, the minimum Oxlint or Node.js version raised                                             | **major** (before 1.0: minor) |
+| A new preset, a new rule, a rule enabled in a preset or made stricter, a new rule option, a rule relaxed or disabled | **minor** (before 1.0: patch) |
+| Bug fixes (false positives or negatives), documentation                                                              | **patch**                     |
 
 ## Steps
 

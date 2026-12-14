@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this package are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Enabling a new rule, or making a rule stricter, in a preset is a breaking change.
+All notable changes to this package are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). New lint errors are expected in any release, so enabling or tightening a rule in a preset is not a breaking change.
 
 ## [Unreleased]
 

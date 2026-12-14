@@ -61,7 +61,7 @@ Maintainers publish releases. See [releasing.md](releasing.md).
 - [ ] `npm run verify` passes.
 - [ ] New or changed rules have `valid` and `invalid` test cases, including the false positives you considered.
 - [ ] Docs are updated: the rule section with **Bad**/**Good** examples, the preset's rule table and the [rule index](README.md).
-- [ ] `CHANGELOG.md` has an entry under `Unreleased`. A rule that is new in a preset, or stricter, is marked as breaking.
+- [ ] `CHANGELOG.md` has an entry under `Unreleased`.
 - [ ] For a rule enabled in a preset: tried on a real project, with the number of reports mentioned in the pull request.
 
 ## Repository layout
@@ -247,7 +247,7 @@ What the rule reports and why, in two or three sentences. Mention what it allows
 - Keep each preset self-contained. If it uses `taito/*` rules, add `taitoPlugin` to its `jsPlugins`. Add third-party JS plugins to `dependencies` with an exact version, and load them with `resolvePlugin()`, which resolves them from this package's location.
 - Set `env` in the preset for consumers to spread, because Oxlint ignores `env` in extended configs.
 - A rule's options are replaced, not merged, when several presets configure the same rule. If two presets need the same rule, as `react` and `lingui` do with `no-restricted-imports`, export the entries and compose them.
-- Enabling a rule or making it stricter is a breaking change for consumers. Mark it in the changelog.
+- Enabling a rule or making it stricter is not a breaking change: almost every rule change causes new lint errors. List it in the changelog as a new or changed feature.
 - Update the **Built-in rules** highlights in the preset's doc when a change is worth knowing about.
 
 ## Upgrading Oxlint and plugins

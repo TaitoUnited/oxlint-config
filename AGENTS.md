@@ -33,7 +33,7 @@ npm run pack:check                   # files that would be published
 - **Rule names:** prefix library-specific rules (`react-`, `lingui-`, `panda-`, `graphql-`, `tanstack-router-`), blank-line rules with `readability-padding-`, generic rules with nothing.
 - **No project-specific details** in rules: make paths, module names and file patterns options. Project-specific or unproven rules go to `drafts/`.
 - **Regex options** are JavaScript regex source strings matched against the full file path or import source.
-- **Enabling a rule in a preset is a breaking change.** Note it in the changelog.
+- **Enabling a rule in a preset is not a breaking change.** Almost every rule change causes new lint errors, so list it under `Added` or `Changed` in the changelog, not as breaking.
 - **Docs are not tested** beyond the heading drift check. Do not add tests for docs.
 - Commit messages use [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`). Commit or push only when asked.
 
