@@ -47,7 +47,7 @@ Then add the [presets](#presets) for your stack. For the editor, install the [Ox
 ### Requirements
 
 - **Node.js 22.18+**, the first 22.x release that loads `oxlint.config.ts`.
-- **Oxlint 1.94+**.
+- **Oxlint 1.96+**.
 - **A type-aware backend.** The presets turn on [type-aware rules](https://oxc.rs/docs/guide/usage/linter/type-aware.html), which run in a separate backend. Install one of:
 
   | Backend                                                   | Package           | Based on       |

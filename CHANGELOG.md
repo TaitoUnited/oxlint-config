@@ -7,6 +7,11 @@ All notable changes to this package are documented here. The format follows [Kee
 ### Added
 
 - `taito/no-infinite-for-loop`, enabled in the base preset. It reports `for` loops without a condition, such as `for (;;)`.
+- Vitest preset: enabled Oxlint's `vitest/padding-around-after-all-blocks`, `padding-around-after-each-blocks`, `padding-around-before-all-blocks`, `padding-around-before-each-blocks`, `padding-around-describe-blocks` and `padding-around-test-blocks`. They require a blank line around `describe`, test and hook calls, also single-line ones, and fix it automatically.
+
+### Changed
+
+- The presets need Oxlint 1.96.0 or later (`oxlint` peer `^1.96.0`, was `^1.94.0`). Older versions reject the Vitest padding rules as unknown.
 
 ## [0.1.0] - 2026-12-01
 
