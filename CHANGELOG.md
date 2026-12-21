@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
 ### Added
 
 - `taito/no-manual-shape-validation`, enabled in the base preset. It reports hand-written shape checks on `unknown` data, such as `isRecord` type guards, `typeof x === 'object' && x !== null` and `'key' in value`, and points to a TypeBox, Valibot or Zod schema instead. Expect new errors in code that validates `unknown`, `JSON.parse()` or `response.json()` results by hand.
@@ -26,6 +28,7 @@ All notable changes to this package are documented here. The format follows [Kee
 - Presets: base, `node`, `react`, `vitest`, `playwright`, `lingui`, `panda` and `graphql`.
 - The `taito` JS plugin with 25 custom rules. See the [docs](docs).
 
-[Unreleased]: https://github.com/TaitoUnited/oxlint-config/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/TaitoUnited/oxlint-config/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/TaitoUnited/oxlint-config/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/TaitoUnited/oxlint-config/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/TaitoUnited/oxlint-config/releases/tag/v0.1.0
