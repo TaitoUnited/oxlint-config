@@ -31,6 +31,7 @@ See [`configs/base.js`](../configs/base.js) for the full list.
 | ---------------------------------------------------------------------------------------------------------------- | --- |
 | [`no-chained-type-assertions`](#taitono-chained-type-assertions)                                                 |     |
 | [`no-infinite-for-loop`](#taitono-infinite-for-loop)                                                             |     |
+| [`no-manual-shape-validation`](#taitono-manual-shape-validation)                                                 |     |
 | [`no-object-parameters`](#taitono-object-parameters)                                                             |     |
 | [`no-positional-func-args`](#taitono-positional-func-args)                                                       |     |
 | [`no-redundant-calc`](#taitono-redundant-calc)                                                                   |     |
@@ -83,6 +84,111 @@ while (queue.length > 0) {
   await run(queue.shift());
 }
 ```
+
+### `taito/no-manual-shape-validation`
+
+Reports hand-written checks on `unknown` data: `isRecord`-style type guards, `typeof x === 'object' && x !== null`, and property probes such as `typeof value.type`, `'key' in value`, `Reflect.get` and `Object.hasOwn`. Validate the data once with a [TypeBox](https://github.com/sinclairzx81/typebox), [Valibot](https://valibot.dev) or [Zod](https://zod.dev) schema instead. The message names the library the file imports.
+
+Untrusted values are `unknown` and `Record<string, unknown>` parameters and variables, `JSON.parse()` and `await response.json()` results, and anything read from them. A value counts as typed after `instanceof`, a schema check, or a type guard with a specific predicate.
+
+Values passed to other functions or returned from calls such as `Promise.all()` are not followed.
+
+**Bad**
+
+```ts
+// A hand-written type guard.
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+```
+
+```ts
+// Probing parsed JSON.
+const parsed = JSON.parse(text);
+
+if ('version' in parsed && typeof parsed.version === 'number') {
+  migrate(parsed.version);
+}
+```
+
+```ts
+// Checking a response body by hand.
+const body = await response.json();
+
+if (typeof body !== 'object' || body === null || !Object.hasOwn(body, 'id')) {
+  throw new Error('Invalid user');
+}
+```
+
+```ts
+// Values read from untrusted data stay untrusted.
+function readStart(value: Record<string, unknown>) {
+  const { attrs } = value;
+  const start = isRecord(attrs) ? attrs.start : undefined;
+
+  return typeof start === 'number' && Number.isInteger(start) ? start : 0;
+}
+```
+
+```ts
+// Probing array elements.
+function readLabels(items: unknown[]) {
+  return items.filter(item => typeof item.label === 'string');
+}
+```
+
+```ts
+// A loose guard such as `isRecord` does not make the value typed.
+function readText(node: unknown) {
+  if (!isRecord(node)) return '';
+
+  return typeof node.text === 'string' ? node.text : '';
+}
+```
+
+**Good**
+
+```ts
+// A schema check narrows the value.
+import { Type } from 'typebox';
+import { Value } from 'typebox/value';
+
+const NodeSchema = Type.Object({ text: Type.String() });
+
+function readText(node: unknown) {
+  return Value.Check(NodeSchema, node) ? node.text : '';
+}
+```
+
+```ts
+// instanceof, primitive checks and declared types are fine.
+function isMissingFile(error: unknown) {
+  return error instanceof Error && 'code' in error && error.code === 'ENOENT';
+}
+
+function isSafeId(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value);
+}
+
+function readTags(tags: unknown[]) {
+  return tags.filter(tag => typeof tag === 'string');
+}
+
+function toLabel(value: string | number | { label: string } | null) {
+  if (typeof value === 'object' && value !== null) {
+    return value.label;
+  }
+
+  return String(value ?? '');
+}
+```
+
+| Option                 | Default  | Description                                                                                                                                                    |
+| ---------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schemaLibrary`        | `'auto'` | `'typebox'`, `'valibot'` or `'zod'` names that library in messages. `'typebox'` and `'zod'` also accept their method calls on schemas imported from elsewhere. |
+| `schemaCalls`          | `[]`     | Extra callees accepted as schema checks, such as `'validator.Check'`.                                                                                          |
+| `untrustedSources`     | `[]`     | Extra callees whose result is untrusted, such as `'readJsonFile'`.                                                                                             |
+| `allowCatchParameters` | `true`   | Allow probing catch-clause parameters, such as Node.js error codes.                                                                                            |
 
 ### `taito/no-object-parameters`
 

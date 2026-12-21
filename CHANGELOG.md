@@ -7,6 +7,7 @@ All notable changes to this package are documented here. The format follows [Kee
 ### Added
 
 - `taito/no-infinite-for-loop`, enabled in the base preset. It reports `for` loops without a condition, such as `for (;;)`.
+- `taito/no-manual-shape-validation`, enabled in the base preset. It reports hand-written shape checks on `unknown` data, such as `isRecord` type guards, `typeof x === 'object' && x !== null` and `'key' in value`, and points to a TypeBox, Valibot or Zod schema instead. Expect new errors in code that validates `unknown`, `JSON.parse()` or `response.json()` results by hand.
 - Vitest preset: enabled Oxlint's `vitest/padding-around-after-all-blocks`, `padding-around-after-each-blocks`, `padding-around-before-all-blocks`, `padding-around-before-each-blocks`, `padding-around-describe-blocks` and `padding-around-test-blocks`. They require a blank line around `describe`, test and hook calls, also single-line ones, and fix it automatically.
 
 ### Changed

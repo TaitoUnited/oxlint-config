@@ -6,6 +6,7 @@ import { rule as helpersAfterMain } from './rules/helpers-after-main/rule.js';
 import { rule as linguiNoModuleScopeTrans } from './rules/lingui-no-module-scope-trans/rule.js';
 import { rule as noChainedTypeAssertions } from './rules/no-chained-type-assertions/rule.js';
 import { rule as noInfiniteForLoop } from './rules/no-infinite-for-loop/rule.js';
+import { rule as noManualShapeValidation } from './rules/no-manual-shape-validation/rule.js';
 import { rule as noObjectParameters } from './rules/no-object-parameters/rule.js';
 import { rule as noPositionalFuncArgs } from './rules/no-positional-func-args/rule.js';
 import { rule as noRedundantCalc } from './rules/no-redundant-calc/rule.js';
@@ -35,6 +36,7 @@ export const rules = {
   'lingui-no-module-scope-trans': linguiNoModuleScopeTrans,
   'no-chained-type-assertions': noChainedTypeAssertions,
   'no-infinite-for-loop': noInfiniteForLoop,
+  'no-manual-shape-validation': noManualShapeValidation,
   'no-object-parameters': noObjectParameters,
   'no-positional-func-args': noPositionalFuncArgs,
   'no-redundant-calc': noRedundantCalc,
